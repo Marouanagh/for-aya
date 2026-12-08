@@ -29,7 +29,7 @@ export const content = {
     { icon: 'tetouan', date: 'where it started', title: 'Tetouan', text: 'Same city, same streets, and we still have not met. One day we will, I promise.' },
     { icon: 'bracelet', date: 'my birthday', title: 'دل‌آرا', text: 'Your bracelet, "del-ārā": the one who adorns the heart. It has not left my wrist.' }, // spelling confirmed
     { icon: 'plane', date: 'that week in Germany', title: 'Witzenhausen', text: 'About 600 km from Paris. So close, and yet so far.' },
-    { icon: 'suitcase', date: 'every single week', title: 'Aya, the traveller', text: 'Tetouan, Rabat, Marrakesh, Witzenhausen… You never sit still, and I never move. It works somehow.' },
+    { icon: 'suitcase', date: 'every single week', title: 'home is wherever you are', text: 'You hop from city to city while I stay put in Paris, and every place you land still feels like home to me.' },
   ],
 
   game: {
@@ -48,26 +48,24 @@ export const content = {
 
   // Scene 6: one note per tap.
   reasons: [
-    'You make a train station sound like an adventure.', // TODO, all of these
-    'You send me photos of every city so I can travel with you.',
-    'You laugh at my jokes before I even finish them.',
-    'You still sound like home, even from Germany.',
-    'You remember the small things I say once and forget about.',
-    'You are brave about new places in a way I am not.',
-    'You make long calls feel short.',
+    'Your long hair. I keep imagining it falling over my shoulder.',
+    'Your smile. One photo of it and my whole day is fixed.',
+    'Your lips… and how much I want to kiss them, again and again, and never stop. 💋',
+    'Your innocence. You have the purest, gentlest heart, and I want to protect it forever.',
+    'You are always somewhere new, Rabat, Marrakesh, Witzenhausen, and I never leave Paris. Yet wherever you land, it feels like home to me, because home is wherever you are.',
+    'I miss you all the time. And we always seem to think the same thing at the same moment. Telepathy. Soulmates, I swear. ✨',
     'You are the first person I want to tell everything to.',
-    'You are kind to people who will never know it.',
-    'You somehow make Tetouan, Rabat and Marrakesh all feel like the same home.',
-    'You put up with my stationary life.',
-    'You are you, which is honestly the main reason.',
+    'You make long calls feel short.',
+    'You are you, and that is honestly the main reason. ♡',
   ],
+
 
   finale: {
     route: 'Paris → wherever you are this week',
     km: 'about 1,600 km apart', // Paris to Tetouan, straight line; Rabat ~1,800, Marrakesh ~2,100
     line: '0 km in my heart.',
-    nextMeeting: '2027-02-14T12:00:00', // TODO: the day you finally meet (local time)
-    countdownLabel: 'until we finally meet',
+    nextMeeting: '2028-12-08T12:00:00', // two years at most
+    countdownLabel: 'until we finally meet: two years at most, or sooner if fate is kind 🤞',
     hugText: 'A hug for you, from Aya ♡', // what the "send me a hug" button sends
     whatsapp: '', // TODO optional: your number in international format, digits only (e.g. 33612345678)
   },
