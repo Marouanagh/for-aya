@@ -1,6 +1,6 @@
 // "Get to Aya": a tiny cosy runner. Tap / space to jump. You can't lose.
 import { colors, drawChar, drawHeart, drawLetter, rrect, reduceMotion, svgPin, svgMiniMe, svgHeart, svgLetterIcon } from '../art.js';
-import { blip } from '../music.js';
+import { sfx } from '../sfx.js';
 
 const LENGTH = 12000;      // world units from Paris to Tetouan
 const GRAV = 2300;
@@ -336,7 +336,7 @@ export default function game(el, api) {
     }
     if (st.mode === 'hug') {
       st.hugT += dt;
-      if (st.hugT > 0.35 && st.hugT - dt <= 0.35) { burst(st.px + R * 0.85, GY - R * 2.2, 18, 'heart', 1.2); blip(990); }
+      if (st.hugT > 0.35 && st.hugT - dt <= 0.35) { burst(st.px + R * 0.85, GY - R * 2.2, 18, 'heart', 1.2); sfx.hug(); }
       if (Math.random() < dt * 3) burst(st.px + R * 0.85, GY - R * 2.4, 1);
       if (st.hugT > 2.2 && !el.querySelector('.win')) win();
     }
@@ -345,6 +345,7 @@ export default function game(el, api) {
     st.buffer -= dt; st.coyote -= dt;
     if (st.buffer > 0 && (st.ground || st.coyote > 0) && st.dizzy <= 0 && st.mode === 'run') {
       st.vy = -JUMP; st.ground = false; st.buffer = 0; st.coyote = 0;
+      sfx.jump();
     }
     if (!st.ground) {
       if (!st.holding && st.vy < -300) st.vy = -300; // short hop on quick tap
@@ -375,7 +376,7 @@ export default function game(el, api) {
         if (lost) burst(pcx, pcy - R, lost * 2, 'heart', 0.8);
         burst(pcx, pcy - R * 1.2, 4, 'star', 0.6);
         stH.querySelector('b').textContent = st.hearts; bump(stH);
-        blip(220);
+        sfx.bonk();
       }
     }
     for (const it of level.items) {
@@ -385,8 +386,8 @@ export default function game(el, api) {
       const iy = GY - it.h + Math.sin(st.t * 3 + it.x) * 4;
       if ((pcx - sx) ** 2 + (pcy - iy) ** 2 < (R + 12) ** 2) {
         it.got = true;
-        if (it.kind === 'heart') { st.hearts++; stH.querySelector('b').textContent = st.hearts; bump(stH); blip(880 + (st.hearts % 5) * 60); }
-        else { st.letters++; stL.querySelector('b').textContent = st.letters; bump(stL); blip(660); }
+        if (it.kind === 'heart') { st.hearts++; stH.querySelector('b').textContent = st.hearts; bump(stH); sfx.coin(st.hearts); }
+        else { st.letters++; stL.querySelector('b').textContent = st.letters; bump(stL); sfx.letter(); }
         burst(sx, iy, 3, 'spark', 1.4);
       }
     }
@@ -542,6 +543,7 @@ export default function game(el, api) {
       stH.querySelector('b').textContent = 0; stL.querySelector('b').textContent = 0;
     });
     el.appendChild(o);
+    sfx.win();
     // she may still be tapping to jump: don't let a stray tap skip the secret message
     setTimeout(() => o.querySelectorAll('button').forEach((b) => { b.disabled = false; }), 1800);
     console.log('%c// TODO: be with Aya forever ✔ compiled', 'font: 13px ui-monospace, monospace; color: #7cbfa2;');

@@ -1,5 +1,7 @@
 import { heartBurst } from '../fx.js';
-import { duck, blip } from '../music.js';
+import { duck } from '../music.js';
+import { sfx } from '../sfx.js';
+import { sparkles } from '../fx.js';
 
 const CAKE = `
   <svg viewBox="0 0 300 230" aria-hidden="true">
@@ -55,7 +57,9 @@ export default function cake(el, api) {
     if (c.classList.contains('is-out')) return;
     c.classList.add('is-out');
     c.disabled = true;
-    blip(660 + candles.indexOf(c) * 90);
+    sfx.puff();
+    const r = c.getBoundingClientRect();
+    sparkles(r.left + r.width / 2, r.top + 20, 5);
     if (candles.every((x) => x.classList.contains('is-out'))) celebrate();
   }
   candles.forEach((c) => c.addEventListener('click', () => out(c)));
@@ -116,6 +120,7 @@ export default function cake(el, api) {
     const head = el.querySelector('.cake-head');
     const title = api.content.cake.title;
     head.innerHTML = `<h1 class="cake-title" aria-label="${title}">${(() => { let i = 0; return title.split(' ').map((w) => `<span class="word">${[...w].map((ch) => `<span style="--i:${i++}">${ch}</span>`).join('')}</span>`).join(' '); })()}</h1>`;
+    sfx.party();
     stopFx = heartBurst({ count: 90, y: 0.55 });
     timers.push(setTimeout(() => heartBurst({ count: 50, x: 0.25, y: 0.6 }), 500));
     timers.push(setTimeout(() => heartBurst({ count: 50, x: 0.75, y: 0.6 }), 800));

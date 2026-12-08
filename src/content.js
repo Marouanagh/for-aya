@@ -10,19 +10,22 @@ export const content = {
   intro: ['Hi Aya…', 'I made you something.'],
 
   // Scene 2: one entry per line; the letter writes itself line by line.
+  // Write **bold** for bold. Emojis are fine. Each entry is one paragraph,
+  // written word by word on screen.
   letter: [
-    'Dear Aya,', // keep
-    'We started in the same city, and somehow ended up with a whole sea between us.', // TODO
-    'You never stay in one place for long, and I never really move, so I learned to love you from wherever you happen to be that week.', // TODO
-    'Distance has a funny way of showing what is real, and every call with you is the realest part of my day.', // TODO
-    'Happy birthday. I hope this year finally puts us in the same place.', // TODO
-    '— Marouane', // TODO
-  ],
+    'Dear **Aya** 💌,',
+    'Fun fact: we are both from **Tetouan** 🏔️, and somehow we still ended up with a whole **sea** 🌊 between us. Very efficient of us.',
+    'You: Rabat, Marrakesh, **Germany** ✈️🧳, never in the same city two weeks in a row. Me: same chair, same Paris 🪑🥐. Honestly, a perfect match.',
+    'Then you gave me a bracelet that says **دل‌آرا** (del-ārā) 💫, and now a little piece of you travels with me everywhere, which is only fair, since you travel everywhere anyway.',
+    'Happy birthday, my favourite **frequent flyer** 🎂✨. One day the map will finally put us on the **same pin** 📍❤️',
+    '— Marouane',
+  ], // TODO: tweak the wording, keep the **bold** and emojis you like
 
-  // Scene 3: one card per tap. icon: tetouan | phone | plane | suitcase | heart
+
+  // Scene 3: one card per tap. icon: tetouan | bracelet | phone | plane | suitcase | heart
   story: [
     { icon: 'tetouan', date: 'where it started', title: 'Tetouan', text: 'Same city, same streets. We just had not met yet.' }, // TODO
-    { icon: 'phone', date: 'that one night', title: 'the call that would not end', text: 'We said "five more minutes" for about six hours.' }, // TODO
+    { icon: 'bracelet', date: 'my birthday', title: 'دل‌آرا', text: 'Your bracelet, "del-ārā": the one who adorns the heart. It has not left my wrist.' }, // TODO: check the spelling against the bracelet
     { icon: 'plane', date: 'the first visit', title: 'Paris, finally', text: 'All those screens, and then you were just there.' }, // TODO
     { icon: 'suitcase', date: 'every single week', title: 'Aya, the traveller', text: 'Tetouan, Rabat, Marrakesh, Germany… You never sit still, and I never move. It works somehow.' },
   ],

@@ -1,6 +1,8 @@
 import { content } from './content.js';
 import { svgHeart, svgSound, reduceMotion } from './art.js';
 import { setMuted, isMuted } from './music.js';
+import { sfx } from './sfx.js';
+import { sparkles, ambient } from './fx.js';
 import intro from './scenes/intro.js';
 import envelope from './scenes/envelope.js';
 import story from './scenes/story.js';
@@ -71,10 +73,16 @@ function mount(i) {
   const el = document.createElement('section');
   app.appendChild(el);
   cleanup = SCENES[i][0](el, api) || null;
+  if (!SCENES[i][2] && SCENES[i][0] !== game) ambient(el);
 }
 
 let lastTap = { x: '50%', y: '50%' };
-document.addEventListener('pointerdown', (e) => { lastTap = { x: `${e.clientX}px`, y: `${e.clientY}px` }; }, true);
+document.addEventListener('pointerdown', (e) => {
+  lastTap = { x: `${e.clientX}px`, y: `${e.clientY}px` };
+  if (e.target.closest('.btn, .link, .mute')) sfx.tap();
+  // a little sparkle wherever she taps (not inside the game, where taps are jumps)
+  if (!e.target.closest('.s-game')) sparkles(e.clientX, e.clientY, 6);
+}, true);
 
 function go(i) {
   if (busy || i === index) return;
@@ -88,6 +96,7 @@ function go(i) {
   // force reflow so the wipe restarts from a closed circle
   void wipe.offsetWidth;
   wipe.classList.add('is-in');
+  sfx.whoosh();
   setTimeout(() => {
     mount(i);
     wipe.classList.remove('is-in');

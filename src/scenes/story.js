@@ -1,4 +1,6 @@
 import { storyIcons, picColors, reduceMotion } from '../art.js';
+import { sfx } from '../sfx.js';
+import { sparkles } from '../fx.js';
 
 export default function story(el, api) {
   el.className = 'scene s-story';
@@ -40,6 +42,9 @@ export default function story(el, api) {
     if (i >= items.length - 1) return;
     i++;
     if (card) {
+      sfx.flip();
+      const r = deck.getBoundingClientRect();
+      timers.push(setTimeout(() => sparkles(r.left + r.width / 2, r.top + r.height * 0.4, 10), 250));
       const old = card;
       old.classList.add('is-leaving');
       timers.push(setTimeout(() => old.remove(), 600));

@@ -45,3 +45,41 @@ export function heartBurst({ count = 70, x = 0.5, y = 0.45, spread = 1 } = {}) {
   raf = requestAnimationFrame(loop);
   return () => { cancelAnimationFrame(raf); cv.remove(); };
 }
+
+/** A small puff of sparkles and tiny hearts at a screen point (DOM, transform/opacity only). */
+export function sparkles(x, y, n = 8) {
+  if (reduceMotion()) n = Math.min(n, 3);
+  const box = document.createElement('div');
+  box.className = 'sparkles';
+  box.style.left = `${x}px`;
+  box.style.top = `${y}px`;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + Math.random() * 0.6;
+    const d = 26 + Math.random() * 34;
+    const s = document.createElement('i');
+    s.className = i % 3 === 0 ? 'spk spk--heart' : 'spk';
+    s.style.setProperty('--dx', `${Math.cos(a) * d}px`);
+    s.style.setProperty('--dy', `${Math.sin(a) * d - 10}px`);
+    s.style.setProperty('--r', `${Math.random() * 90 - 45}deg`);
+    s.style.animationDelay = `${Math.random() * 60}ms`;
+    box.appendChild(s);
+  }
+  document.body.appendChild(box);
+  setTimeout(() => box.remove(), 900);
+}
+
+/** Slow drifting doodle hearts behind a scene's content. */
+export function ambient(el, n = 9) {
+  const layer = document.createElement('div');
+  layer.className = 'ambient';
+  layer.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < n; i++) {
+    const h = document.createElement('i');
+    h.style.left = `${(i / n) * 100 + Math.random() * 8}%`;
+    h.style.setProperty('--d', `${14 + Math.random() * 10}s`);
+    h.style.setProperty('--delay', `-${Math.random() * 20}s`);
+    h.style.setProperty('--s', `${0.6 + Math.random() * 0.8}`);
+    layer.appendChild(h);
+  }
+  el.prepend(layer);
+}

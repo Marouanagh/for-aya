@@ -1,5 +1,6 @@
 import { svgSparkle, svgMoon, reduceMotion } from '../art.js';
 import { startMusic } from '../music.js';
+import { sfx } from '../sfx.js';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -48,6 +49,7 @@ export default function intro(el, api) {
     b.textContent = 'tap to begin ♡';
     b.addEventListener('click', () => {
       startMusic();
+      sfx.sparkle();
       api.showMute();
       api.next();
     });

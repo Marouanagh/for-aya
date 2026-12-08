@@ -1,4 +1,22 @@
 import { reduceMotion } from '../art.js';
+import { sfx } from '../sfx.js';
+import { sparkles } from '../fx.js';
+
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// "**bold** words 🌊" → word spans; Persian/Arabic words get their own face + direction
+function words(line) {
+  const out = [];
+  line.split(/(\*\*[^*]+\*\*)/).forEach((chunk) => {
+    const bold = /^\*\*.*\*\*$/.test(chunk);
+    const text = bold ? chunk.slice(2, -2) : chunk;
+    text.split(/\s+/).filter(Boolean).forEach((w) => {
+      const fa = /[\u0600-\u06FF]/.test(w);
+      const inner = fa ? `<span class="fa" dir="rtl">${esc(w)}</span>` : esc(w);
+      out.push(`<span class="w">${bold ? `<b>${inner}</b>` : inner}</span>`);
+    });
+  });
+  return out.join(' ');
+}
 
 const ENVELOPE = `
   <svg viewBox="0 0 300 210" aria-hidden="true">
@@ -36,7 +54,7 @@ export default function envelope(el, api) {
       <p class="hint env-hint">tap the seal</p>
     </div>
     <article class="letter" aria-label="Letter">
-      ${lines.map((l, i) => `<p class="ln ${i === lines.length - 1 && l.trim().startsWith('—') ? 'sign' : ''}">${l}</p>`).join('')}
+      ${lines.map((l, i) => `<p class="${i === lines.length - 1 && l.trim().startsWith('—') ? 'sign' : ''}">${words(l)}</p>`).join('')}
     </article>`;
 
   const timers = [];
@@ -50,22 +68,32 @@ export default function envelope(el, api) {
     opened = true;
     el.querySelectorAll('.env-hint').forEach((h) => { h.style.opacity = '0'; });
     el.classList.add('is-open');
+    sfx.seal();
+    const seal = el.querySelector('.env__seal').getBoundingClientRect();
+    sparkles(seal.left + seal.width / 2, seal.top + seal.height / 2, 12);
     const rm = reduceMotion();
+    later(() => sfx.paper(), rm ? 0 : 550);
     later(() => {
       el.classList.add('is-reading');
-      // write the letter one line at a time
-      let t = rm ? 0 : 700;
-      letter.querySelectorAll('.ln').forEach((p) => {
-        const dur = rm ? 0 : Math.min(3.2, 0.5 + p.textContent.length * 0.03);
-        later(() => {
-          p.style.setProperty('--dur', `${dur}s`);
-          p.classList.add('is-writing');
-          // keep the newest line in view on small screens
-          if (letter.scrollHeight > letter.clientHeight) letter.scrollTo({ top: p.offsetTop - 40, behavior: rm ? 'auto' : 'smooth' });
-        }, t);
-        t += dur * 1000 + (rm ? 0 : 250);
+      sfx.paper();
+      // write the letter word by word, so each line finishes before the next begins
+      let t = rm ? 0 : 750;
+      letter.querySelectorAll('p').forEach((p) => {
+        p.querySelectorAll('.w').forEach((w, k) => {
+          const n = [...w.textContent].length;
+          const dur = rm ? 0 : Math.min(0.42, 0.05 + n * 0.035);
+          later(() => {
+            w.style.setProperty('--dur', `${dur}s`);
+            w.classList.add('is-in');
+            if (k % 2 === 0) sfx.pen();
+            const r = w.offsetTop + w.offsetHeight;
+            if (r > letter.scrollTop + letter.clientHeight - 10) letter.scrollTo({ top: r - letter.clientHeight + 40, behavior: rm ? 'auto' : 'smooth' });
+          }, t);
+          t += rm ? 0 : dur * 1000 + 45;
+        });
+        t += rm ? 0 : 380; // a breath between paragraphs
       });
-      later(() => api.showNext('next ♡'), t + 300);
+      later(() => { const b = api.showNext('next ♡'); const r = b.getBoundingClientRect(); sparkles(r.left + r.width / 2, r.top, 8); sfx.sparkle(); }, t + 300);
     }, rm ? 50 : 1500);
   });
 

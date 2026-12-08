@@ -251,6 +251,13 @@ export const storyIcons = {
     <path d="M50 60s-10-6-10-12.5a5 5 0 0 1 10-2.5 5 5 0 0 1 10 2.5C60 54 50 60 50 60z" fill="var(--blush-deep)" ${S.replace('3.5', '2.5')}/>
     <circle cx="50" cy="80" r="3" fill="var(--berry)"/>
     <path d="M78 26a14 14 0 0 1 0 20M84 20a22 22 0 0 1 0 32M22 26a14 14 0 0 0 0 20M16 20a22 22 0 0 0 0 32" fill="none" ${S}/></svg>`,
+  bracelet: `<svg viewBox="0 0 100 100" aria-hidden="true">
+    <ellipse cx="50" cy="54" rx="36" ry="22" fill="none" stroke="var(--berry)" stroke-width="11"/>
+    <ellipse cx="50" cy="54" rx="36" ry="22" fill="none" stroke="var(--butter)" stroke-width="5.5"/>
+    <rect x="30" y="66" width="40" height="16" rx="8" fill="var(--paper)" ${S}/>
+    <path d="M38 74h24" stroke="var(--berry-soft)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 3"/>
+    <path d="M78 30l2.5 5 5.5.8-4 3.8 1 5.4-5-2.6-5 2.6 1-5.4-4-3.8 5.5-.8z" fill="var(--paper)" ${S.replace('3.5', '2')}/>
+    <path d="M18 24s-6-3.6-6-7.5a3 3 0 0 1 6-1.4 3 3 0 0 1 6 1.4c0 3.9-6 7.5-6 7.5z" fill="var(--blush-deep)" ${S.replace('3.5', '2')}/></svg>`,
   plane: `<svg viewBox="0 0 100 100" aria-hidden="true">
     <path d="M8 74q20-10 40-6t44-8" fill="none" ${S} stroke-dasharray="2 9"/>
     <path d="M22 50 82 26a7 7 0 0 1 5 12L32 64z" fill="var(--paper)" ${S}/>

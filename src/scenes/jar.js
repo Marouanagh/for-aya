@@ -1,4 +1,5 @@
-import { blip } from '../music.js';
+import { sfx } from '../sfx.js';
+import { sparkles } from '../fx.js';
 
 const NOTE_COLORS = ['var(--blush)', 'var(--peach)', 'var(--lavender)', 'var(--butter)', 'var(--paper)'];
 
@@ -46,6 +47,7 @@ export default function jar(el, api) {
       const old = current;
       old.classList.remove('is-flying');
       old.classList.add('is-gone');
+      sfx.paper();
       timers.push(setTimeout(() => old.remove(), 420));
       current = null;
       if (i >= reasons.length) return;
@@ -68,7 +70,8 @@ export default function jar(el, api) {
     el.appendChild(n);
     current = n;
     i++;
-    blip(520 + (i % 5) * 80);
+    sfx.rattle();
+    timers.push(setTimeout(() => { sfx.unfold(); const r = n.getBoundingClientRect(); sparkles(r.left + r.width / 2, r.top + r.height / 2, 12); }, 600));
     hint.textContent = i < reasons.length ? 'tap the note, then the jar again' : 'that was the last one in the jar. there are more, I promise.';
     if (i === 3 || (i === reasons.length && i < 3)) api.showNext('next ♡', { soft: true });
     if (i === reasons.length) api.showNext('next ♡');

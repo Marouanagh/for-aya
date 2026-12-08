@@ -1,5 +1,6 @@
 import { colors, drawChar, drawHeart, reduceMotion } from '../art.js';
 import { heartBurst } from '../fx.js';
+import { sfx } from '../sfx.js';
 
 function walkScene(canvas) {
   const ctx = canvas.getContext('2d');
@@ -32,6 +33,7 @@ function walkScene(canvas) {
     const hug = walk >= 1 ? Math.min(1, (t - 3.2) * 3) : 0;
     if (hug >= 1 && !hugged) {
       hugged = true;
+      sfx.sparkle();
       for (let k = 0; k < 10; k++) hearts.push({ x: mid, y: ground - r * 2, vx: (Math.random() - 0.5) * 90, vy: -60 - Math.random() * 80, life: 0, s: 6 + Math.random() * 6 });
     }
     if (hugged && Math.random() < dt * 2.2) hearts.push({ x: mid + (Math.random() - 0.5) * r, y: ground - r * 2.2, vx: (Math.random() - 0.5) * 30, vy: -40 - Math.random() * 30, life: 0, s: 5 + Math.random() * 5 });
@@ -98,6 +100,7 @@ export default function finale(el, api) {
   const toast = el.querySelector('.toast');
   el.querySelector('.hug-btn').addEventListener('click', async () => {
     heartBurst({ count: 60, y: 0.7 });
+    sfx.hug();
     toast.textContent = 'hug on its way ♡';
     const text = f.hugText;
     const url = f.whatsapp ? `https://wa.me/${f.whatsapp}?text=${encodeURIComponent(text)}` : null;
