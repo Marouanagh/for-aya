@@ -14,10 +14,10 @@ export const content = {
   // written word by word on screen.
   letter: [
     'My dear **Aya** 💌,',
-    'We grew up in the same city, **Tetouan** 🏔️, and still life decided to put a whole sea 🌊 between us. Not one day has passed without you in my heart.',
+    'We grew up in the same city, **Tetouan** 🏔️, walked the same streets, and somehow we have still never met. Life put a whole sea 🌊 between us, and yet not one day passes without you in my heart.',
     'You are always somewhere new: Rabat, Marrakesh, and that week in **Witzenhausen** 🇩🇪, only a few hundred kilometres from me. So close, and yet so far. Wherever you are, that is where my thoughts go.',
-    'You gave me a bracelet that says **دل‌آرا** 💫, and that is exactly what you are to me: the one who makes my heart beautiful.',
-    'One day there will be no more goodbyes at airports ✈️. Just **us**, married, in **Paris** 🗼, living the wonderful life that is waiting for us. 💍',
+    'You sent me a bracelet that says **دل‌آرا** 💫, and that is exactly what you are to me: the one who makes my heart beautiful.',
+    'One day soon the screens will disappear ✈️, and I will finally get to hold your hand for the very first time. Then it will just be **us**, married, in **Paris** 🗼, living the wonderful life that is waiting for us. 💍',
     'Happy birthday, my love 🎂❤️',
     '— Marouane',
   ],
@@ -26,7 +26,7 @@ export const content = {
 
   // Scene 3: one card per tap. icon: tetouan | bracelet | phone | plane | suitcase | heart
   story: [
-    { icon: 'tetouan', date: 'where it started', title: 'Tetouan', text: 'Same city, same streets. We just had not met yet.' }, // TODO
+    { icon: 'tetouan', date: 'where it started', title: 'Tetouan', text: 'Same city, same streets, and we still have not met. One day we will, I promise.' },
     { icon: 'bracelet', date: 'my birthday', title: 'دل‌آرا', text: 'Your bracelet, "del-ārā": the one who adorns the heart. It has not left my wrist.' }, // spelling confirmed
     { icon: 'plane', date: 'that week in Germany', title: 'Witzenhausen', text: 'About 600 km from Paris. So close, and yet so far.' },
     { icon: 'suitcase', date: 'every single week', title: 'Aya, the traveller', text: 'Tetouan, Rabat, Marrakesh, Witzenhausen… You never sit still, and I never move. It works somehow.' },
@@ -66,7 +66,8 @@ export const content = {
     route: 'Paris → wherever you are this week',
     km: 'about 1,600 km apart', // Paris to Tetouan, straight line; Rabat ~1,800, Marrakesh ~2,100
     line: '0 km in my heart.',
-    nextMeeting: '2027-02-14T12:00:00', // TODO: your next meeting date (local time)
+    nextMeeting: '2027-02-14T12:00:00', // TODO: the day you finally meet (local time)
+    countdownLabel: 'until we finally meet',
     hugText: 'A hug for you, from Aya ♡', // what the "send me a hug" button sends
     whatsapp: '', // TODO optional: your number in international format, digits only (e.g. 33612345678)
   },

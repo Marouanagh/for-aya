@@ -68,7 +68,7 @@ export default function finale(el, api) {
       <div class="walk"><canvas aria-label="Two little bunnies walk toward each other and hug"></canvas></div>
       <div><p class="finale-route">${f.route}</p><p class="finale-line">${f.km},<span class="hand">${f.line}</span></p></div>
       <div>
-        <p class="hint" style="margin-bottom:8px">until I see you again</p>
+        <p class="hint" style="margin-bottom:8px">${f.countdownLabel}</p>
         <div class="countdown" role="timer" aria-live="off">
           <div><b data-u="d">0</b><span>days</span></div>
           <div><b data-u="h">0</b><span>hours</span></div>
@@ -88,7 +88,7 @@ export default function finale(el, api) {
   const units = Object.fromEntries([...el.querySelectorAll('.countdown b')].map((b) => [b.dataset.u, b]));
   const tick = () => {
     let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
-    if (!s) { el.querySelector('.countdown').previousElementSibling.textContent = 'today is the day ♡'; }
+    if (!s) { el.querySelector('.countdown').previousElementSibling.textContent = 'today we finally meet ♡'; }
     const d = Math.floor(s / 86400); s -= d * 86400;
     const h = Math.floor(s / 3600); s -= h * 3600;
     const m = Math.floor(s / 60); s -= m * 60;
