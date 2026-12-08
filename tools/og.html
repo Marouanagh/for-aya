@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>og card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../src/style.css" />
+  <style>
+    /* Renders public/og.png (1200x630) and public/apple-touch-icon.png. Dev-only, not in the build. */
+    body::after { opacity: 0.3; }
+    .og { position: fixed; inset: 0; width: 1200px; height: 630px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; background: linear-gradient(var(--blush), var(--peach) 70%, var(--cream)); padding: 0 80px; }
+    .og h1 { font-size: 78px; font-weight: 600; line-height: 1.02; color: var(--berry); }
+    .og p { font-family: var(--font-hand); font-size: 46px; color: var(--berry-soft); margin-top: 18px; }
+    .og canvas { width: 520px; height: 420px; }
+    .icon { position: fixed; left: 0; top: 0; width: 180px; height: 180px; background: var(--blush); display: none; }
+    .is-icon .og { display: none; } .is-icon .icon { display: block; }
+  </style>
+</head>
+<body>
+  <div class="og"><div><h1>A little something for Aya ♡</h1><p>a tiny storybook, made for your birthday</p></div><canvas id="c"></canvas></div>
+  <canvas class="icon" id="i"></canvas>
+  <script type="module">
+    import { drawChar, drawHeart, colors } from '../src/art.js';
+    if (location.hash === '#icon') document.body.classList.add('is-icon');
+    await document.fonts.ready;
+    const c = colors();
+    const paint = (cv, w, h, fn) => { cv.width = w * 2; cv.height = h * 2; const g = cv.getContext('2d'); g.scale(2, 2); fn(g); };
+    paint(document.getElementById('c'), 520, 420, (g) => {
+      g.fillStyle = c.berryFaint; g.beginPath(); g.ellipse(260, 352, 190, 18, 0, 0, 7); g.fill();
+      drawChar(g, 330, 345, 82, { kind: 'aya', facing: -1, eyes: 'happy', t: 0.3, sx: 0.96, sy: 1.04 });
+      drawChar(g, 190, 345, 82, { kind: 'me', facing: 1, eyes: 'happy', t: 0.6, sx: 0.96, sy: 1.04 });
+      [[260, 70, 26], [200, 30, 15], [330, 40, 18], [400, 110, 12], [120, 100, 12]].forEach(([x, y, s]) => drawHeart(g, x, y, s, c.blushDeep, c.berry, 3));
+    });
+    paint(document.getElementById('i'), 180, 180, (g) => {
+      drawChar(g, 92, 160, 52, { kind: 'me', facing: 1, eyes: 'happy', t: 0.6 });
+      drawHeart(g, 146, 34, 14, c.blushDeep, c.berry, 2.5);
+    });
+    document.body.dataset.ready = '1';
+  </script>
+</body>
+</html>
