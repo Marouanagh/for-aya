@@ -422,6 +422,8 @@ h1, h2, h3 { text-wrap: balance; }
   padding: 24px;
   z-index: 5;
 }
+.yes-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.yes-row[hidden], .card [hidden] { display: none; }
 .win { align-items: start; padding-top: calc(env(safe-area-inset-top) + 124px); }
 @media (max-width: 520px) {
   .win .card { gap: 8px; padding: 20px 16px 16px; }

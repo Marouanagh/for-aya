@@ -1,8 +1,9 @@
 // "Get to Aya": a tiny cosy runner. Tap / space to jump. You can't lose.
 import { colors, drawChar, drawHeart, drawLetter, rrect, reduceMotion, svgPin, svgMiniMe, svgHeart, svgLetterIcon } from '../art.js';
 import { sfx } from '../sfx.js';
+import { heartBurst } from '../fx.js';
 
-const LENGTH = 12000;      // world units from Paris to Tetouan
+const LENGTH = 7200;      // world units from Paris to Tetouan
 const GRAV = 2300;
 const JUMP = 780;
 const R = 22;              // player radius
@@ -332,13 +333,19 @@ export default function game(el, api) {
     if (st.mode === 'arrive') {
       const target = (LENGTH + PX + 200 - st.dist) - R * 1.7;
       st.px = Math.min(target, st.px + 150 * dt);
-      if (st.px >= target - 0.5 && st.ground) { st.mode = 'hug'; st.hugT = 0; }
+      if (st.px >= target - 0.5 && st.ground) { st.mode = 'hug'; st.hugT = 0; st.hugX = st.px; st.kneel = 0; }
     }
     if (st.mode === 'hug') {
       st.hugT += dt;
       if (st.hugT > 0.35 && st.hugT - dt <= 0.35) { burst(st.px + R * 0.85, GY - R * 2.2, 18, 'heart', 1.2); sfx.hug(); }
       if (Math.random() < dt * 3) burst(st.px + R * 0.85, GY - R * 2.4, 1);
-      if (st.hugT > 2.2 && !el.querySelector('.win')) win();
+      // then he steps back and kneels with a ring
+      if (st.hugT > 1.6) {
+        if (st.kneel === 0) sfx.sparkle();
+        st.kneel = Math.min(1, (st.hugT - 1.6) * 2.5);
+        st.px = st.hugX - st.kneel * R * 0.8;
+      }
+      if (st.hugT > 3.6 && !el.querySelector('.win')) win();
     }
 
     // physics
@@ -480,7 +487,7 @@ export default function game(el, api) {
     // Aya, waiting at the end
     const ayaX = LENGTH + PX + 200 - st.dist;
     if (ayaX < W + 60) {
-      const hop = st.mode === 'hug' ? 0 : Math.abs(Math.sin(st.t * 4)) * 6;
+      const hop = st.mode === 'hug' ? (st.kneel > 0.6 ? Math.abs(Math.sin(st.t * 7)) * 5 : 0) : Math.abs(Math.sin(st.t * 4)) * 6;
       g.fillStyle = c.berryFaint; g.beginPath(); g.ellipse(ayaX, GY + 3, R * 0.9, 4, 0, 0, 7); g.fill();
       const sq = st.mode === 'hug' ? 1 + 0.06 * Math.sin(st.hugT * 5) : 1;
       drawChar(g, ayaX, GY - hop, R, { kind: 'aya', t: st.t, facing: -1, eyes: st.mode === 'hug' ? 'happy' : 'open', sx: 1 / sq, sy: sq });
@@ -493,11 +500,12 @@ export default function game(el, api) {
       let sx = 1, sy = 1;
       if (!st.ground) { sx = 0.9; sy = 1.12; }
       if (st.land > 0) { sx = 1.15; sy = 0.86; }
-      if (st.mode === 'hug') { const k = 1 + 0.06 * Math.sin(st.hugT * 5); sx = 1 / k; sy = k; }
+      if (st.mode === 'hug') { const k = 1 + 0.06 * Math.sin(st.hugT * 5); sx = 1 / k; sy = k; if (st.kneel > 0) { sx = 1 + 0.12 * st.kneel; sy = 1 - 0.2 * st.kneel; } }
       const wob = st.dizzy > 0 ? Math.sin(st.t * 20) * 0.12 : 0;
       g.save(); g.translate(st.px, GY + st.y); g.rotate(wob);
       drawChar(g, 0, 0, R, { kind: 'me', t: st.t, run: st.ground && (st.mode === 'run' || st.mode === 'arrive') ? 1 : 0.2, sx, sy, eyes: st.dizzy > 0 ? 'dizzy' : st.mode === 'hug' ? 'happy' : 'open' });
       g.restore();
+      if (st.mode === 'hug' && st.kneel > 0) ringBox(st.px + R * 1.05, GY, st.kneel);
       if (st.dizzy > 0) {
         for (let i = 0; i < 3; i++) {
           const a = st.t * 6 + (i * Math.PI * 2) / 3;
@@ -516,6 +524,23 @@ export default function game(el, api) {
     g.globalAlpha = 1;
   }
 
+  function ringBox(x, y, k) {
+    g.save();
+    g.globalAlpha = k;
+    g.translate(x, y);
+    g.strokeStyle = c.berry; g.lineWidth = 2; g.lineJoin = 'round';
+    g.fillStyle = c.berrySoft; rrect(g, -9, -10, 18, 10, 2); g.fill(); g.stroke();
+    g.save(); g.translate(-9, -10); g.rotate(-0.9 * k); g.fillStyle = c.berrySoft; rrect(g, 0, -8, 18, 8, 2); g.fill(); g.stroke(); g.restore();
+    g.fillStyle = c.paper; rrect(g, -6, -12, 12, 4, 1.5); g.fill();
+    g.lineWidth = 2.6; g.strokeStyle = c.butter; g.beginPath(); g.ellipse(0, -16, 5, 5.5, 0, 0, 7); g.stroke();
+    g.lineWidth = 1.5; g.strokeStyle = c.berry; g.beginPath(); g.ellipse(0, -16, 6.4, 6.9, 0, 0, 7); g.stroke();
+    g.fillStyle = c.white; g.strokeStyle = c.berry; g.lineWidth = 1.2;
+    const tw = 3 + Math.sin(st.t * 8) * 1.5;
+    star(g, 0, -24, 3.2);
+    star(g, 8, -26, tw);
+    g.restore();
+  }
+
   function star(gg, x, y, r) {
     gg.beginPath();
     for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.45 : r; gg.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
@@ -527,17 +552,28 @@ export default function game(el, api) {
     o.className = 'overlay win';
     o.innerHTML = `
       <div class="card">
-        <h2>You made it to ${api.content.her} ♡</h2>
-        <p>${st.hearts} ${st.hearts === 1 ? 'heart' : 'hearts'} and ${st.letters} ${st.letters === 1 ? 'letter' : 'letters'} collected, all of them yours.</p>
+        <h2 class="q">${gc.question}</h2>
         <p class="secret">${gc.secret}</p>
-        <code class="todo">// TODO: be with Aya forever <b>✔ compiled</b></code>
-        <button class="btn next-btn" type="button" disabled>next ♡</button>
+        <div class="yes-row">${gc.yes.map((y) => `<button class="btn yes-btn" type="button" disabled>${y}</button>`).join('')}</div>
+        <code class="todo" hidden>// TODO: be with Aya forever <b>✔ compiled</b></code>
+        <button class="btn next-btn" type="button" hidden>next ♡</button>
+        <p class="hint">${st.hearts} ${st.hearts === 1 ? 'heart' : 'hearts'} and ${st.letters} ${st.letters === 1 ? 'letter' : 'letters'} collected on the way</p>
         <button class="link again-btn" type="button" disabled>run it again</button>
       </div>`;
+    o.querySelectorAll('.yes-btn').forEach((y) => y.addEventListener('click', () => {
+      o.querySelector('.q').textContent = gc.afterYes;
+      o.querySelector('.yes-row').hidden = true;
+      o.querySelector('.todo').hidden = false;
+      o.querySelector('.next-btn').hidden = false;
+      heartBurst({ count: 120, y: 0.5 });
+      setTimeout(() => heartBurst({ count: 60, x: 0.2, y: 0.6 }), 350);
+      setTimeout(() => heartBurst({ count: 60, x: 0.8, y: 0.6 }), 650);
+      sfx.party();
+    }));
     o.querySelector('.next-btn').addEventListener('click', () => api.next());
     o.querySelector('.again-btn').addEventListener('click', () => {
       o.remove();
-      Object.assign(st, { mode: 'run', dist: 0, px: PX, hearts: 0, letters: 0, y: 0, vy: 0, ground: true, dizzy: 0, invuln: 0, hugT: 0 });
+      Object.assign(st, { mode: 'run', dist: 0, px: PX, hearts: 0, letters: 0, y: 0, vy: 0, ground: true, dizzy: 0, invuln: 0, hugT: 0, kneel: 0 });
       level.obstacles.forEach((x) => { x.hit = false; });
       level.items.forEach((x) => { x.got = false; });
       stH.querySelector('b').textContent = 0; stL.querySelector('b').textContent = 0;

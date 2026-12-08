@@ -13,29 +13,35 @@ export const content = {
   // Write **bold** for bold. Emojis are fine. Each entry is one paragraph,
   // written word by word on screen.
   letter: [
-    'Dear **Aya** 💌,',
-    'Fun fact: we are both from **Tetouan** 🏔️, and somehow we still ended up with a whole **sea** 🌊 between us. Very efficient of us.',
-    'You: Rabat, Marrakesh, **Germany** ✈️🧳, never in the same city two weeks in a row. Me: same chair, same Paris 🪑🥐. Honestly, a perfect match.',
-    'Then you gave me a bracelet that says **دل‌آرا** (del-ārā) 💫, and now a little piece of you travels with me everywhere, which is only fair, since you travel everywhere anyway.',
-    'Happy birthday, my favourite **frequent flyer** 🎂✨. One day the map will finally put us on the **same pin** 📍❤️',
+    'My dear **Aya** 💌,',
+    'We grew up in the same city, **Tetouan** 🏔️, and still life decided to put a whole sea 🌊 between us. Not one day has passed without you in my heart.',
+    'You are always somewhere new: Rabat, Marrakesh, and that week in **Witzenhausen** 🇩🇪, only a few hundred kilometres from me. So close, and yet so far. Wherever you are, that is where my thoughts go.',
+    'You gave me a bracelet that says **دل‌آرا** 💫, and that is exactly what you are to me: the one who makes my heart beautiful.',
+    'One day there will be no more goodbyes at airports ✈️. Just **us**, married, in **Paris** 🗼, living the wonderful life that is waiting for us. 💍',
+    'Happy birthday, my love 🎂❤️',
     '— Marouane',
-  ], // TODO: tweak the wording, keep the **bold** and emojis you like
+  ],
+ // TODO: tweak the wording, keep the **bold** and emojis you like
 
 
   // Scene 3: one card per tap. icon: tetouan | bracelet | phone | plane | suitcase | heart
   story: [
     { icon: 'tetouan', date: 'where it started', title: 'Tetouan', text: 'Same city, same streets. We just had not met yet.' }, // TODO
     { icon: 'bracelet', date: 'my birthday', title: 'دل‌آرا', text: 'Your bracelet, "del-ārā": the one who adorns the heart. It has not left my wrist.' }, // spelling confirmed
-    { icon: 'plane', date: 'the first visit', title: 'Paris, finally', text: 'All those screens, and then you were just there.' }, // TODO
-    { icon: 'suitcase', date: 'every single week', title: 'Aya, the traveller', text: 'Tetouan, Rabat, Marrakesh, Germany… You never sit still, and I never move. It works somehow.' },
+    { icon: 'plane', date: 'that week in Germany', title: 'Witzenhausen', text: 'About 600 km from Paris. So close, and yet so far.' },
+    { icon: 'suitcase', date: 'every single week', title: 'Aya, the traveller', text: 'Tetouan, Rabat, Marrakesh, Witzenhausen… You never sit still, and I never move. It works somehow.' },
   ],
 
   game: {
     from: 'Paris',
     to: 'Tetouan',
     // Aya's pin "keeps travelling" on the map bar before it settles on `to`.
-    herStops: ['Rabat?', 'Marrakesh?', 'Germany?', 'Tetouan ♡'],
-    secret: 'However far you wander, you are always the place I am running to. (secret message, TODO)', // TODO
+    herStops: ['Rabat?', 'Marrakesh?', 'Witzenhausen?', 'Tetouan ♡'],
+    // the proposal at the end of the game
+    question: 'Aya, will you marry me? 💍',
+    secret: 'However far you wander, you are always the place I am running to. Let\'s make Paris our home, together, forever.',
+    yes: ['yes ♡', 'yes, obviously ♡'],
+    afterYes: 'Then Paris is waiting for us ♡',
   },
 
   cake: { title: 'Happy birthday, Aya', candles: 5 },
